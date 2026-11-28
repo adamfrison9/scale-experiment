@@ -17,11 +17,11 @@
     }
     
     p {
-      margin: 10px 0px;
+      margin: 20px 10px;
     }
     
     .sidenav {
-      height: 100%; /* Full-height: remove this if you want "auto" height */
+      height: 50vh; /* Full-height: remove this if you want "auto" height */
       width: 23vw; /* Set the width of the sidebar */
       position: fixed; /* Fixed Sidebar (stay in place on scroll) */
       z-index: 1; /* Stay on top */
@@ -29,7 +29,7 @@
       left: 0;
       background-color: #222; /* Black */
       overflow-x: hidden; /* Disable horizontal scroll */
-      padding: 1vw 1vw 0px 1vw;
+      padding: 1vh;
     }
     
     #logo {
@@ -39,10 +39,14 @@
 
     #fretboard {
       position: absolute;
-      left: 25vw;
-      width: 75vw;
-      top: calc(50vh - 120px);
+      left: 0vw;
+      width: 100vw;
+      height: 48vh;
+      bottom: calc(0vh);
+      padding: 0vh;
       margin: auto;
+      overflow: scroll;
+      background-color: grey;
     }
     
     .cls-1 {
@@ -55,7 +59,6 @@
     [id^="fret-string"] {
       display: flex;
       justify-content: space-evenly;
-      background-color: grey;
       width: 100%;
       margin: 0px;
       padding: 0px;
@@ -149,6 +152,11 @@
       <input id="drums-pitch-input"> Drum Pitch
 
       <hr>
+      
+      <input type="color"> Root Color <br>
+      <input type="color"> In-Scale Color <br>
+      <input type="color"> None Color
+    </form>
     </div>
     
     <div id="fretboard">
@@ -171,8 +179,6 @@
         
       </div>
     </div>
-
-    </form>
   </body>
 
   <script src="https://unpkg.com/tone"></script>
@@ -182,6 +188,10 @@
     /* ----------- */
     /* Start Music */
     /* ----------- */
+    let rootColor = "#00ff00";
+    let inscaleColor = "#ffffff";
+    let noneColor = "#000000";
+    
     let n;
     let step = 0
 
@@ -310,7 +320,8 @@
 
     /* -------------- */
     /* Handle Visuals */
-    /* -------------- */    
+    /* -------------- */
+    
     function highlightScale() {
       for (let guitarString of fretboard) {
         for (let fret of guitarString) {
@@ -318,11 +329,11 @@
           let elem = fret.el;
 
           if (nn.noteToMidi(root) % 12 === midi % 12) {
-            elem.set('style', 'color: dodgerblue;');
+            elem.set('style', 'color: ' + rootColor);
           } else if (isInScale(midi, scale)) {
-            elem.set('style', 'color: limegreen;');
+            elem.set('style', 'color: ' + inscaleColor);
           } else {
-            elem.set('style', 'color: black;');
+            elem.set('style', 'color: ' + noneColor);
           }
         }
       }
