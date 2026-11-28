@@ -4,30 +4,68 @@
     <title>Scale Experiment</title>
   </head>
 
+  <style>
+    :root {
+      /* Required for light-dark() to work and to style native browser UI */
+      color-scheme: light dark;
+    }
+
+    body {
+      /* Syntax: light-dark(light-color, dark-color) */
+      background-color: light-dark(#ffffff, #121212);
+      color: light-dark(#1a1a1a, #f5f5f5);
+    }
+    
+    p {
+      margin: 10px 0px;
+    }
+    
+    .sidenav {
+      height: 100%; /* Full-height: remove this if you want "auto" height */
+      width: 23vw; /* Set the width of the sidebar */
+      position: fixed; /* Fixed Sidebar (stay in place on scroll) */
+      z-index: 1; /* Stay on top */
+      top: 0; /* Stay at the top */
+      left: 0;
+      background-color: #222; /* Black */
+      overflow-x: hidden; /* Disable horizontal scroll */
+      padding: 1vw 1vw 0px 1vw;
+    }
+    
+    #logo {
+      padding: 0px 0px 0px 0px;
+      font-size: 5vw;
+    }
+
+    #fretboard {
+      position: absolute;
+      left: 25vw;
+      width: 75vw;
+      top: calc(50vh - 120px);
+      margin: auto;
+    }
+    
+    .cls-1 {
+      fill: none;
+      stroke: #231f20;
+      stroke-miterlimit: 10;
+      stroke-width: 20px;
+    }
+
+    [id^="fret-string"] {
+      display: flex;
+      justify-content: space-evenly;
+      background-color: grey;
+      width: 100%;
+      margin: 0px;
+      padding: 0px;
+    }
+  </style>
+  
   <body>
-    <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770.38 1712.33" style="width: 200px;">
-      <defs>
-        <style>
-          .cls-1 {
-            fill: none;
-            stroke: #231f20;
-            stroke-miterlimit: 10;
-            stroke-width: 20px;
-          }
-          
-          [id^="fret-string"] {
-            display: flex;
-            justify-content: space-evenly;
-          }
-        </style>
-      </defs>
-      <line class="cls-1" x1="268.3" y1="1132.22" x2="129.64" y2="1710"/>
-      <line class="cls-1" x1="268.3" y1="1132.22" x2="385.19" y2="1710"/>
-      <path class="cls-1" d="M268.3,1132.22V460c-154.7,8.44-241.83,102.11-254.34,238.89-9.87,107.9,84.26,249.16,185.01,308.33"/>
-      <line id="left-arm" class="cls-1" x1="330.86" y1="950.89" x2="268.3" y2="460"/>
-      <circle class="cls-1" cx="268.3" cy="229.44" r="219.44"/>
-      <rect class="cls-1" x="11.69" y="764.84" width="747" height="233.33" transform="translate(-442.65 391.51) rotate(-35.77)"/>
-  </svg>
+    <div class="sidenav">
+      
+    <a href="../index.html" id="logo">NAME</a>
 
     <form id="myForm">
       <select id="root-select" name="scale">
@@ -111,7 +149,9 @@
       <input id="drums-pitch-input"> Drum Pitch
 
       <hr>
-      
+    </div>
+    
+    <div id="fretboard">
       <div id="fret-string5">
         
       </div>
@@ -130,7 +170,7 @@
       <div id="fret-string0">
         
       </div>
-
+    </div>
 
     </form>
   </body>
@@ -150,7 +190,10 @@
     let scale = mirrorScale(
       [...nn.createScale("A3", "minor-pentatonic", false),
        ...nn.createScale("A4", "minor-pentatonic", true), "C6"]);
-
+    
+    let includedNotes = new Set([]);
+    updateSet(scale);
+    
     /* Timing Info */
     let interval = "16n";
     let duration = "16n";
@@ -230,6 +273,8 @@
       scale = mirrorScale(
       [...nn.createScale(root, type, false),
        ...nn.createScale(secondOctave, type, true)]);
+
+      updateSet(scale);
       highlightScale();
     }
     
@@ -272,7 +317,9 @@
           let midi = fret.midi;
           let elem = fret.el;
 
-          if (isInScale(midi, scale)) {
+          if (nn.noteToMidi(root) % 12 === midi % 12) {
+            elem.set('style', 'color: dodgerblue;');
+          } else if (isInScale(midi, scale)) {
             elem.set('style', 'color: limegreen;');
           } else {
             elem.set('style', 'color: black;');
@@ -284,15 +331,22 @@
     /* ------------------------- */
     /* Music Theory & Utilities */
     /* ------------------------- */
-    function isInScale(target, targetScale) {
-      const includedClasses = new Set([]);
-  
+    function updateSet(newScale) {
+      includedNotes.clear();
+
+      for (const note of newScale) {
+        let pitchClass = nn.noteToMidi(note) % 12;
+        includedNotes.add(pitchClass)
+      }
+    }
+    
+    function isInScale(target, targetScale) {  
       for (const note of targetScale) {
         let pitchClass = nn.noteToMidi(note) % 12;
-        includedClasses.add(pitchClass)
+        includedNotes.add(pitchClass)
       }
 
-      return includedClasses.has(target % 12);
+      return includedNotes.has(target % 12);
     }
 
     function mirrorScale(scale) {
