@@ -63,15 +63,24 @@
     }
     
     .scale-root {
-      color: var(--root-color);
+      background-color: var(--root-color);
+      padding: 2px;
+      color: black;
     }
     
     .in-scale {
-      color: var(--scale-color);
+      background-color: var(--scale-color);
+      padding: 2px;
+      border-radius: 100%;
+      color: black;
     }
     
     .not-in-scale {
+      background-color: rgba(255,255,255,0.2);
+      padding: 2px;
+      border-radius: 100%;
       color: var(--none-color);
+      color: transparent;
     }
     
     .cls-1 {
@@ -180,13 +189,13 @@
       
       <input id="root-input" type="color" value="lime"> Root Color <br>
       <input id="in-scale-input" type="color" value="white"> In-Scale Color <br>
-      <input id="not-in-scale-input" type="color"> None Color <br>
-      <input id="fretboard-input" type="color"> Fretboard Color
+      <!-- <input id="not-in-scale-input" type="color"> None Color <br> -->
+      <input id="fretboard-input" type="color" value="gray"> Fretboard Color
     </form>
     </div>
     
     <div id="cartoon">
-      <img src="Guitarist.svg">
+      <!-- <img src="Guitarist.svg"> -->
     </div>
     
     <div id="fretboard">
@@ -231,7 +240,7 @@
       [...nn.createScale("A3", "minor-pentatonic", false),
        ...nn.createScale("A4", "minor-pentatonic", true), "C6"]);
     
-    let includedNotes = new Set([]);
+    let includedNotes = new Map([]);
     updateSet(scale);
     
     /* Timing Info */
@@ -299,7 +308,7 @@
     /* Colors */
     nn.get('#root-input').on('input', updateColors);
     nn.get('#in-scale-input').on('input', updateColors);
-    nn.get('#not-in-scale-input').on('input', updateColors);
+    //nn.get('#not-in-scale-input').on('input', updateColors);
     nn.get('#fretboard-input').on('input', updateColors);
     
     /* ------------------------------- */
@@ -359,12 +368,12 @@
     function updateColors() {
       let rootColor = nn.get('#root-input').value;
       let inScaleColor = nn.get('#in-scale-input').value;
-      let notInScaleColor = nn.get('#not-in-scale-input').value;
-      let fretboardColor = nn.get('#fretboard-input').value
+      // let notInScaleColor = nn.get('#fretboard-input').value;
+      let fretboardColor = nn.get('#fretboard-input').value;
       
       document.documentElement.style.setProperty('--root-color', rootColor);
       document.documentElement.style.setProperty('--scale-color', inScaleColor);
-      document.documentElement.style.setProperty('--none-color', notInScaleColor);
+      // document.documentElement.style.setProperty('--none-color', notInScaleColor);
       document.documentElement.style.setProperty('--fretboard-color', fretboardColor);
     }
 
@@ -380,10 +389,13 @@
 
           if (nn.noteToMidi(root) % 12 === midi % 12) {
             elem.className = "scale-root";
+            elem.textContent = nn.stripOctave(root);
           } else if (isInScale(midi, scale)) {
             elem.className = "in-scale";
+            elem.textContent = nn.stripOctave(nn.midiToNote(midi));
           } else {
             elem.className = "not-in-scale";
+            elem.textContent = "_";
           }
         }
       }
@@ -397,15 +409,12 @@
 
       for (const note of newScale) {
         let pitchClass = nn.noteToMidi(note) % 12;
-        includedNotes.add(pitchClass)
+        includedNotes.set(pitchClass, note);
       }
     }
     
     function isInScale(target, targetScale) {  
-      for (const note of targetScale) {
-        let pitchClass = nn.noteToMidi(note) % 12;
-        includedNotes.add(pitchClass)
-      }
+      updateSet(targetScale);
 
       return includedNotes.has(target % 12);
     }
@@ -419,5 +428,7 @@
     }
     /// e.key
     /// on('keydown', func)
+    
+    console.log(nn.createScale('F', 'major'))
   </script>
 </html>
