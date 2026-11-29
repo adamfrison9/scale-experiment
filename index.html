@@ -8,6 +8,10 @@
     :root {
       /* Required for light-dark() to work and to style native browser UI */
       color-scheme: light dark;
+      --root-color: lime;
+      --scale-color: white;
+      --none-color: #000000;
+      --fretboard-color: gray;
     }
 
     body {
@@ -30,6 +34,7 @@
       background-color: #222; /* Black */
       overflow-x: hidden; /* Disable horizontal scroll */
       padding: 1vh;
+      min-width: 330px;
     }
     
     #logo {
@@ -46,7 +51,27 @@
       padding: 0vh;
       margin: auto;
       overflow: scroll;
-      background-color: grey;
+      background-color: var(--fretboard-color);
+    }
+    
+    #cartoon {
+      width: 200px;
+      height: 200px;
+      position: absolute;
+      left: calc(max(61.5vw, 300px + 38.5vw) - 100px);
+      top: 0px;
+    }
+    
+    .scale-root {
+      color: var(--root-color);
+    }
+    
+    .in-scale {
+      color: var(--scale-color);
+    }
+    
+    .not-in-scale {
+      color: var(--none-color);
     }
     
     .cls-1 {
@@ -153,10 +178,15 @@
 
       <hr>
       
-      <input type="color"> Root Color <br>
-      <input type="color"> In-Scale Color <br>
-      <input type="color"> None Color
+      <input id="root-input" type="color" value="lime"> Root Color <br>
+      <input id="in-scale-input" type="color" value="white"> In-Scale Color <br>
+      <input id="not-in-scale-input" type="color"> None Color <br>
+      <input id="fretboard-input" type="color"> Fretboard Color
     </form>
+    </div>
+    
+    <div id="cartoon">
+      <img src="Guitarist.svg">
     </div>
     
     <div id="fretboard">
@@ -232,6 +262,8 @@
     let strings = ["E3", "A3", "D4", "G4", "B4", "E5"];
 
     let fretboard = [[],[],[],[],[],[]];
+    
+    let fretboardElement = nn.get('#fretboard')
 
     let openStrings = ['E2', 'A2', 'D3', 'G3', 'B3', 'E4'];
 
@@ -263,6 +295,12 @@
     /* Drums */
     nn.get('#drums-input').on('input', updateDrums);
     nn.get('#drums-pitch-input').on('input', updateDrums);
+    
+    /* Colors */
+    nn.get('#root-input').on('input', updateColors);
+    nn.get('#in-scale-input').on('input', updateColors);
+    nn.get('#not-in-scale-input').on('input', updateColors);
+    nn.get('#fretboard-input').on('input', updateColors);
     
     /* ------------------------------- */
     /* Functions for Updating Settings */
@@ -317,6 +355,18 @@
         drumLoop.start(0);
       }
     }
+    
+    function updateColors() {
+      let rootColor = nn.get('#root-input').value;
+      let inScaleColor = nn.get('#in-scale-input').value;
+      let notInScaleColor = nn.get('#not-in-scale-input').value;
+      let fretboardColor = nn.get('#fretboard-input').value
+      
+      document.documentElement.style.setProperty('--root-color', rootColor);
+      document.documentElement.style.setProperty('--scale-color', inScaleColor);
+      document.documentElement.style.setProperty('--none-color', notInScaleColor);
+      document.documentElement.style.setProperty('--fretboard-color', fretboardColor);
+    }
 
     /* -------------- */
     /* Handle Visuals */
@@ -329,11 +379,11 @@
           let elem = fret.el;
 
           if (nn.noteToMidi(root) % 12 === midi % 12) {
-            elem.set('style', 'color: ' + rootColor);
+            elem.className = "scale-root";
           } else if (isInScale(midi, scale)) {
-            elem.set('style', 'color: ' + inscaleColor);
+            elem.className = "in-scale";
           } else {
-            elem.set('style', 'color: ' + noneColor);
+            elem.className = "not-in-scale";
           }
         }
       }
