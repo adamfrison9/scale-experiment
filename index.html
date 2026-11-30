@@ -1,9 +1,27 @@
 <!DOCTYPE html>
 <html lang="en-US">
   <head>
-    <title>Scale Experiment</title>
+    <title>Scale Pattern Generator</title>
   </head>
 
+  <!-- Separate Style Sheet -->
+  <!-- Add Right Arm Rhythm -->
+    <!-- Move right arm endpoint thru Claude tips -->
+  <!-- Add Left Arm Logic -->
+    <!-- Move left arm thru MIDI? -->
+  <!-- Add Time-based Pattern Seeding -->
+    <!-- Associate scales, speeds, and durations with each time -->
+    <!--
+
+* Slow in the night and early morning, peaks before and after noon
+* Early morning is peaceful/beautiful, nighttime is a bit darker, noon and late night are fun
+* Intervals and duration are somewhat random BUT duration is always same as or shorter than interval
+
+  <!-- STRETCH: Add ability to "hash" a pattern into a copy/pastable code-->
+    <!-- Add ability to save a pattern -->
+    <!-- Add ability to interpret a pattern -->
+    <!-- Add ability to load a pattern -->
+  
   <style>
     :root {
       /* Required for light-dark() to work and to style native browser UI */
@@ -18,12 +36,18 @@
       /* Syntax: light-dark(light-color, dark-color) */
       background-color: light-dark(#ffffff, #121212);
       color: light-dark(#1a1a1a, #f5f5f5);
+      padding: 0px;
+      margin: 0px;
     }
     
     p {
-      margin: 20px 10px;
+      padding: 2px;
+      margin: 15px 8px;
+      text-align: center;
+      width: 30px;
     }
     
+    /* https://www.w3schools.com/howto/howto_css_fixed_sidebar.asp */
     .sidenav {
       height: 50vh; /* Full-height: remove this if you want "auto" height */
       width: 23vw; /* Set the width of the sidebar */
@@ -39,7 +63,8 @@
     
     #logo {
       padding: 0px 0px 0px 0px;
-      font-size: 5vw;
+      font-size: 2vw;
+      width: 100%;
     }
 
     #fretboard {
@@ -52,6 +77,10 @@
       margin: auto;
       overflow: scroll;
       background-color: var(--fretboard-color);
+      
+      display: grid;
+      grid-template-columns: 25;
+      grid-template-rows: 7;
     }
     
     #cartoon {
@@ -64,20 +93,17 @@
     
     .scale-root {
       background-color: var(--root-color);
-      padding: 2px;
       color: black;
     }
     
     .in-scale {
       background-color: var(--scale-color);
-      padding: 2px;
       border-radius: 100%;
       color: black;
     }
     
     .not-in-scale {
       background-color: rgba(255,255,255,0.2);
-      padding: 2px;
       border-radius: 100%;
       color: var(--none-color);
       color: transparent;
@@ -102,7 +128,7 @@
   <body>
     <div class="sidenav">
       
-    <a href="../index.html" id="logo">NAME</a>
+    <p id="logo">Scale Pattern Generator</p>
 
     <form id="myForm">
       <select id="root-select" name="scale">
@@ -114,7 +140,6 @@
         <option value="D3">D</option>
         <option value="D#3">D#</option>
         <option value="E3">E</option>
-        <option value="E#3">E#</option>
         <option value="F3">F</option>
         <option value="F#3">F#</option>
         <option value="G3">G</option>
@@ -235,7 +260,7 @@
     let step = 0
 
     /* Scale Info */
-    let root = "G3"
+    let root = "A3"
     let scale = mirrorScale(
       [...nn.createScale("A3", "minor-pentatonic", false),
        ...nn.createScale("A4", "minor-pentatonic", true), "C6"]);
@@ -253,10 +278,24 @@
     /* Synth & Transport Setup */
     const synthA = new Tone.FMSynth().toDestination();
     const synthB = new Tone.PluckSynth().toDestination();
+
+    const dist = new Tone.Distortion(0.8);
+    const reverb = new Tone.Reverb({ decay:1, wet:0.65 });
+    const lead = new Tone.MonoSynth({
+      oscillator: { type: 'sawtooth' },
+      envelope: { attack: 0.005, decay: 0.2, sustain: 0.7, release: 0.3 },
+      filter: { Q: 2 },
+      filterEnvelope: {
+        attack: 0.001, decay: 0.3, sustain: 0.4,
+        baseFrequency: 300, octaves: 3.5
+      }
+    }).chain(dist, reverb, Tone.Destination);
+
     const loopA = new Tone.Loop((time) => {
       n = scale[step % scale.length];
-      synthA.triggerAttackRelease(n, duration, time);
+      lead.triggerAttackRelease(n, duration, time);
       step += 1;
+      highlightNotes(n);
     }, interval).start(0);
     
     const drumLoop = new Tone.Loop((time) => {
@@ -276,13 +315,21 @@
 
     let openStrings = ['E2', 'A2', 'D3', 'G3', 'B3', 'E4'];
 
+    for (let i = 0; i <= 24; i++) {
+      let newElement = nn.create('p').content(i).addTo(fretboardElement);
+      newElement.css('grid-row', 1);
+      newElement.css('grid-column', 1+i);
+    }
+    
     for (let i = 0; i < 6; i++) {
       let openNote = nn.noteToMidi(openStrings[i]);
       let stringSelector = '#fret-string' + i;
 
       for (let j = 0; j <= 24; j++) {
         let newNote = openNote + j;
-        let newElement = nn.create('p').content(newNote).addTo(stringSelector);
+        let newElement = nn.create('p').content(newNote).addTo(fretboardElement);
+        newElement.css('grid-row', 7 - i);
+        newElement.css('grid-column',1+j);
 
         let obj = { string: i, fret: j, midi: newNote, el: newElement };
         fretboard[i].push(obj);
@@ -320,18 +367,19 @@
     }
     
     function updateScale() {
-      octave = Number(scale[0][scale[0].length - 1]) + 1;
-      let type = nn.get('#scale-select').value;
-      step = 0;
+      let type = nn.get('#scale-select').value;      
 
       let rootStripped = nn.stripOctave(root);
-      let secondOctave = rootStripped + octave;
+      let secondOctave = nn.midiToNote(nn.noteToMidi(root) + 12);
 
-      scale = mirrorScale(
+      step = 0;
+      
+      newScale = mirrorScale(
       [...nn.createScale(root, type, false),
        ...nn.createScale(secondOctave, type, true)]);
 
-      updateSet(scale);
+      scale = newScale;
+      updateSet(newScale);
       highlightScale();
     }
     
@@ -380,13 +428,13 @@
     /* -------------- */
     /* Handle Visuals */
     /* -------------- */
-    
     function highlightScale() {
       for (let guitarString of fretboard) {
         for (let fret of guitarString) {
           let midi = fret.midi;
           let elem = fret.el;
 
+          console.log(root)
           if (nn.noteToMidi(root) % 12 === midi % 12) {
             elem.className = "scale-root";
             elem.textContent = nn.stripOctave(root);
@@ -397,6 +445,14 @@
             elem.className = "not-in-scale";
             elem.textContent = "_";
           }
+        }
+      }
+    }
+    
+    function highlightNotes(note) {
+      for (let guitarString of fretboard) {
+        for (let fret of guitarString) {
+
         }
       }
     }
@@ -426,9 +482,6 @@
       }
       return result
     }
-    /// e.key
-    /// on('keydown', func)
-    
-    console.log(nn.createScale('F', 'major'))
+
   </script>
 </html>
