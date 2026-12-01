@@ -5,10 +5,6 @@
   </head>
 
   <!-- Separate Style Sheet -->
-  <!-- Add Right Arm Rhythm -->
-    <!-- Move right arm endpoint thru Claude tips -->
-  <!-- Add Left Arm Logic -->
-    <!-- Move left arm thru MIDI? -->
   <!-- Add Time-based Pattern Seeding -->
     <!-- Associate scales, speeds, and durations with each time -->
     <!--
@@ -17,10 +13,7 @@
 * Early morning is peaceful/beautiful, nighttime is a bit darker, noon and late night are fun
 * Intervals and duration are somewhat random BUT duration is always same as or shorter than interval
 
-  <!-- STRETCH: Add ability to "hash" a pattern into a copy/pastable code-->
-    <!-- Add ability to save a pattern -->
-    <!-- Add ability to interpret a pattern -->
-    <!-- Add ability to load a pattern -->
+  -->
   
   <style>
     :root {
@@ -132,18 +125,18 @@
 
     <form id="myForm">
       <select id="root-select" name="scale">
-        <option value="A3">A</option>
-        <option value="A#3">A#</option>
-        <option value="B3">B</option>
+        <option value="A2">A</option>
+        <option value="A#2">A#</option>
+        <option value="B2">B</option>
         <option value="C3">C</option>
         <option value="C#3">C#</option>
         <option value="D3">D</option>
         <option value="D#3">D#</option>
         <option value="E3">E</option>
-        <option value="F3">F</option>
-        <option value="F#3">F#</option>
-        <option value="G3">G</option>
-        <option value="G#3">G#</option>
+        <option value="F2">F</option>
+        <option value="F#2">F#</option>
+        <option value="G2">G</option>
+        <option value="G#2">G#</option>
         <hr>
       </select>
       
@@ -169,7 +162,7 @@
         <option value="1n">Whole Notes</option>
         <option value="2n">Half Notes</option>
         <option value="4n">Quarter Notes</option>
-        <option value="8n" selected>Eigth Notes</option>
+        <option value="8n" selected>Eighth Notes</option>
         <option value="16n">Sixteenth Notes</option>
         <option value="32n">Thirty-Second Notes</option>
         <hr>
@@ -217,6 +210,10 @@
       <input id="in-scale-input" type="color" value="white"> In-Scale Color <br>
       <!-- <input id="not-in-scale-input" type="color"> None Color <br> -->
       <input id="fretboard-input" type="color" value="gray"> Fretboard Color
+      
+      <hr>
+      
+      <button id="generate-pattern" type="button">Generate New Pattern from Time</button>
     </form>
     </div>
     
@@ -227,7 +224,7 @@
   <path id="RightFoot" d="M24.47,181.16c-2.82-.36-5.76-.61-6.61.61s-1.23,5.64-4.41,7.72c-3.18,2.08-4.65,6.48-2.94,6.85s8.57,1.1,10.9,0c2.32-1.1,6.61-1.22,5.99-3.06s-.61-8.2-1.34-9.42S24.47,181.16,24.47,181.16Z" fill="#939598"/>
   <path id="Pants" d="M20.54,107.22h32.11s4.05,28.92,4.89,32.8c.4,1.84,5.14,17.95,5.35,20.25.27,2.96,5.82,24.2,3.49,25.13s-8.37,1.16-10.24,0-5.42-29.56-8.68-35.61c-3.26-6.05-4.41-24.74-7.54-28.18-2.72-3-6.12-2.96-7.98.39-3.05,5.46-2.72,19.03-3.38,21.46-1.03,3.8-1.1,13.34-1.1,19.52,0,4.71.99,20.77-.63,21.47s-11.48,1.18-11.25-.91-.85-29.79.31-32.81-.07-22.82.28-27.12C16.41,120.67,17.75,108.84,20.54,107.22Z" fill="#231f20"/>
   <path id="ShirtBack" d="M10.61,77.75l8.42,2.7s-.47,11.22-.47,11.93-.92,15.59-.57,17.6,34.45.13,34.92-.93-1.26-31.38-.91-32.09,9.35-1.35,9.59-2.17-6.5-15.71-8.51-16.66-13.35-4.98-16.19-4.98-12.71,3.6-15.21,4.98c-2.13,1.18-5.27,6.4-6.22,7.58-.81,1.02-4.44,8.02-5.47,10.77C9.79,77,10.08,77.57,10.61,77.75Z" fill="#2e3192"/>
-  <line id="FretArm" x1="55.99" y1="72.29" x2="59.89" y2="106.09" fill="none" stroke="#9b9a9a" stroke-miterlimit="10" stroke-width="6"/>
+  <line id="FretArm" x1="55.99" y1="72.29" x2="59.89" y2="106.09" fill="none" stroke="#7b7a7a" stroke-miterlimit="10" stroke-width="6"/>
   <g id="Guitar">
     <g id="HeadstockLayer">
       <path id="Headstock" d="M80.56,94.41l.91,3.94s1.71-.33,2.63.37,1.04.72,1.04.72c0,0,2.72-1.53,5.78-2.03,3.07-.5,5.65-.76,5.75-1.12s-1.3-1.24-1.33-1.4-.12-.88-.16-1.06-12.75-1.67-12.8-1.49-.21,1.22-.62,1.5S80.56,94.41,80.56,94.41Z" fill="#231f20"/>
@@ -348,11 +345,20 @@
     }).chain(dist, reverb, filter, Tone.Destination);
 
     const loopA = new Tone.Loop((time) => {
-      n = scale[step % scale.length];
+      noteNumber = step % scale.length;
+      n = scale[noteNumber];
       lead.triggerAttackRelease(n, duration, time);
       step += 1;
       highlightNotes(n);
       alternatePick();
+      
+      let sweepNote = -Math.abs(noteNumber - (scale.length / 2)) + (scale.length / 2);
+      let rootFret = findRootOnE();
+      let base = calculateFretXY(rootFret);
+      let offsets = calculateStepOffset(sweepNote, 0.1);
+      
+      let finalPos = [base[0] + offsets[0], base[1] + offsets[1]];
+      moveFretHand(finalPos[0], finalPos[1]);
     }, interval).start(0);
     
     const drumLoop = new Tone.Loop((time) => {
@@ -415,6 +421,9 @@
     //nn.get('#not-in-scale-input').on('input', updateColors);
     nn.get('#fretboard-input').on('input', updateColors);
     
+    /* Pattern Generation */
+    nn.get('#generate-pattern').on('click', randomizeSettings);
+    
     /* ------------------------------- */
     /* Functions for Updating Settings */
     /* ------------------------------- */
@@ -438,6 +447,7 @@
       scale = newScale;
       updateSet(newScale);
       highlightScale();
+      findRootOnE();
     }
     
     function updateInterval() {
@@ -491,7 +501,6 @@
           let midi = fret.midi;
           let elem = fret.el;
 
-          console.log(root)
           if (nn.noteToMidi(root) % 12 === midi % 12) {
             elem.className = "scale-root";
             elem.textContent = nn.stripOctave(root);
@@ -523,7 +532,83 @@
       nn.get('#StrumArm').set('points', newPoints);
       nn.get('#StrumHand').set('cy', y);
     }
+    
+    function findRootOnE() {
+      for (let i = 0; i < fretboard[0].length; i++) {
+        let fret = fretboard[0][i];
 
+        if (fret.midi === nn.noteToMidi(root)) {
+          return i;
+        }
+      }
+    }
+    
+    function calculateFretXY(fret) {
+      let x = 79.4 - (1.904 * fret);
+      let y = 99.6 + (0.4042 * fret);
+      return [x, y];
+    }
+    
+    function calculateStepOffset(amt, dist) {
+      let x = 0.4042 * amt * dist;
+      let y = 1.904 * amt * dist;
+      return [x, y];
+    }
+    
+    function moveFretHand(x, y) {
+      nn.get('#FretHand').set('cx', x);
+      nn.get('#FretHand').set('cy', y);
+      nn.get('#FretArm').set('x2', x);
+      nn.get('#FretArm').set('y2', y);
+    }
+    
+    /* ------------------ */
+    /* Pattern Generation */
+    /* ------------------ */
+    function getBpm() {
+      // https://www.w3schools.com/js/js_date_methods.asp
+      let today = new Date(Date.now());
+
+      let d = today.getDay();
+      let h = today.getHours();
+      let m = today.getMinutes();
+      
+      // https://stackoverflow.com/questions/11409895/whats-the-most-elegant-way-to-cap-a-number-to-a-segment
+      let frac = h + (m / 60);
+      let baseBpm = 100 - Math.sin(0.19 * frac + (2.43)) * 60;
+      let bpmJitter = (Math.random() - 0.5) * 15;
+      baseBpm = Math.min(Math.max(baseBpm + bpmJitter, 60), 160);
+
+      if (frac > 16.7 && frac < 23.5) {
+        baseBpm += 130 - ((x-19) ** 2) * 6;
+      }
+      
+      return Math.ceil(baseBpm);
+    }
+    
+    function randomizeSettings() {
+      let roots = ['A2', 'A#2', 'B2', 'C3', 'C#3', 'D3', 'D#3', 'E3', 'F2', 'F#2', 'G2', 'G#2'];
+
+      let scales = ['major', 'minor', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'aeolian', 'locrian', 'blues', 'major-pentatonic', 'minor-pentatonic'];
+
+      let rootSeed = Math.floor(Math.random() * 12) - 0.1;
+      let scaleSeed = Math.floor(Math.random() * 12) - 0.1;
+
+      let newScale = scales[scaleSeed];
+      let newRoot = roots[rootSeed];
+      let newBpm = getBpm();
+
+      nn.get('#root-select').selectedIndex = rootSeed;
+      nn.get('#scale-select').selectedIndex = scaleSeed;
+      nn.get('#bpm-input').value = newBpm;
+
+      root = 'A2';
+      scale = newScale;
+      bpm = newBpm;
+      updateScale();
+      updateBpm();
+    }
+    
     /* ------------------------- */
     /* Music Theory & Utilities */
     /* ------------------------- */
