@@ -1,117 +1,127 @@
 <!DOCTYPE html>
 <html lang="en-US">
   <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Scale Pattern Generator</title>
     <link rel="stylesheet" href="style.css">
   </head>
 
   <body>
     <div class="sidenav">
-      
+
     <p id="logo">Scale Pattern Generator</p>
 
     <form>
       <button id="play-button" type="button">Play Audio</button> <br>
-      
-      <select id="root-select">
-        <option value="A2">A</option>
-        <option value="A#2">A#</option>
-        <option value="B2">B</option>
-        <option value="C3">C</option>
-        <option value="C#3">C#</option>
-        <option value="D3">D</option>
-        <option value="D#3">D#</option>
-        <option value="E3">E</option>
-        <option value="F2">F</option>
-        <option value="F#2">F#</option>
-        <option value="G2">G</option>
-        <option value="G#2">G#</option>
-        <hr>
-      </select>
-      
-      <select id="scale-select">
-        <option value="major">Major</option>
-        <option value="minor">Minor</option>
-        <option value="dorian">Dorian</option>
-        <option value="phrygian">Phrygian</option>
-        <option value="lydian">Lydian</option>
-        <option value="mixolydian">Mixolydian</option>
-        <option value="aeolian">Aeolian</option>
-        <option value="locrian">Locrian</option>
-        <hr>
-        <option value="blues">Blues</option>
-        <option value="major-pentatonic">Major Pentatonic</option>
-        <option value="minor-pentatonic" selected>Minor Pentatonic</option>
-        <option value="random">Random</option>
-      </select>
-      
-      <br>
-      
-      <select id="interval-select">
-        <option value="1n">Whole Notes</option>
-        <option value="2n">Half Notes</option>
-        <option value="4n">Quarter Notes</option>
-        <option value="8n" selected>Eighth Notes</option>
-        <option value="16n">Sixteenth Notes</option>
-        <option value="32n">Thirty-Second Notes</option>
-        <hr>
-        <option value="1t">Whole Triplets</option>
-        <option value="2t">Half Triplets</option>
-        <option value="4t">Quarter Triplet</option>
-        <option value="8t">Eighth Triplets</option>
-        <option value="16t">Sixteenth Triplets</option>
-        <option value="32t">Thirty-Second Triplets</option>
-      </select> Intervals
-      
-      <br>
-      
-      <select id="duration-select">
-        <option value="1n">Whole Notes</option>
-        <option value="2n">Half Notes</option>
-        <option value="4n">Quarter Notes</option>
-        <option value="8n" selected>Eighth Notes</option>
-        <option value="16n">Sixteenth Notes</option>
-        <option value="32n">Thirty-Second Notes</option>
-        <hr>
-        <option value="1t">Whole Triplets</option>
-        <option value="2t">Half Triplets</option>
-        <option value="4t">Quarter Triplet</option>
-        <option value="8t">Eighth Triplets</option>
-        <option value="16t">Sixteenth Triplets</option>
-        <option value="32t">Thirty-Second Triplets</option>
-      </select> Note Duration
+
+      <label>Root
+        <select id="root-select">
+          <option value="A2" selected>A</option>
+          <option value="A#2">A#</option>
+          <option value="B2">B</option>
+          <option value="C3">C</option>
+          <option value="C#3">C#</option>
+          <option value="D3">D</option>
+          <option value="D#3">D#</option>
+          <option value="E3">E</option>
+          <option value="F2">F</option>
+          <option value="F#2">F#</option>
+          <option value="G2">G</option>
+          <option value="G#2">G#</option>
+        </select>
+      </label>
+
+      <label>Mode
+        <select id="scale-select">
+          <option value="major">Major</option>
+          <option value="minor">Minor</option>
+          <option value="dorian">Dorian</option>
+          <option value="phrygian">Phrygian</option>
+          <option value="lydian">Lydian</option>
+          <option value="mixolydian">Mixolydian</option>
+          <option value="aeolian">Aeolian</option>
+          <option value="locrian">Locrian</option>
+          <hr>
+          <option value="blues">Blues</option>
+          <option value="major-pentatonic">Major Pentatonic</option>
+          <option value="minor-pentatonic" selected>Minor Pentatonic</option>
+          <option value="random">Random</option>
+        </select>
+      </label>
 
       <br>
 
-      <input id="bpm-input" type="number" value="120"> BPM
+      <label>
+        <select id="interval-select">
+          <option value="1n">Whole Notes</option>
+          <option value="2n">Half Notes</option>
+          <option value="4n">Quarter Notes</option>
+          <option value="8n" selected>Eighth Notes</option>
+          <option value="16n">Sixteenth Notes</option>
+          <option value="32n">Thirty-Second Notes</option>
+          <hr>
+          <option value="1t">Whole Triplets</option>
+          <option value="2t">Half Triplets</option>
+          <option value="4t">Quarter Triplets</option>
+          <option value="8t">Eighth Triplets</option>
+          <option value="16t">Sixteenth Triplets</option>
+          <option value="32t">Thirty-Second Triplets</option>
+        </select> Intervals
+      </label>
+
+      <br>
+
+      <label>
+        <select id="duration-select">
+          <option value="1n">Whole Notes</option>
+          <option value="2n">Half Notes</option>
+          <option value="4n">Quarter Notes</option>
+          <option value="8n" selected>Eighth Notes</option>
+          <option value="16n">Sixteenth Notes</option>
+          <option value="32n">Thirty-Second Notes</option>
+          <hr>
+          <option value="1t">Whole Triplets</option>
+          <option value="2t">Half Triplets</option>
+          <option value="4t">Quarter Triplets</option>
+          <option value="8t">Eighth Triplets</option>
+          <option value="16t">Sixteenth Triplets</option>
+          <option value="32t">Thirty-Second Triplets</option>
+        </select> Note Duration
+      </label>
+
+      <br>
+
+      <label><input id="bpm-input" type="number" value="120" min="40" max="300"> BPM</label>
 
       <br>
 
       <hr>
 
-      Drums? <input id="drums-input" type="checkbox">
+      <label>Drums? <input id="drums-input" type="checkbox"></label>
       <br>
 
       <hr>
-      
-      <input id="root-input" type="color" value="#00ff00"> Root Color <br>
-      <input id="in-scale-input" type="color" value="#ffffff"> In-Scale Color <br>
-      <input id="fretboard-input" type="color" value="#808080"> Fretboard Color
-      
+
+      <label><input id="root-input" type="color" value="#00ff00"> Root Color</label> <br>
+      <label><input id="in-scale-input" type="color" value="#ffffff"> In-Scale Color</label> <br>
+      <label><input id="fretboard-input" type="color" value="#808080"> Fretboard Color</label>
+
       <hr>
-      
+
       <button id="generate-pattern" type="button">Generate New Pattern from Time</button>
-      
-      <button id="copy-pattern" type="button">Copy Pattern to Clipboard</button>
-      
-      <input id="pattern-input">
-      
+
+      <button id="copy-pattern" type="button">Copy Pattern to Clipboard</button> <br>
+
+      <label><input id="pattern-input"> Pattern </label>
+
       <button id="load-pattern" type="button">Load Pattern</button>
+
+      <p id="pattern-message" role="status"></p>
     </form>
     </div>
-    
+
     <div id="cartoon">
-      <?xml version="1.0" encoding="UTF-8"?>
       <svg id="Character" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200">
         <path id="LeftFoot" d="M58.2,182.93c2.81-.37,5.75-.62,6.61.61s1.22,5.63,4.4,7.71,4.65,6.49,2.94,6.86-8.57,1.1-10.89,0-6.61-1.23-6-3.07.61-8.2,1.34-9.42S58.2,182.93,58.2,182.93Z" fill="#939598"/>
         <path id="RightFoot" d="M24.47,181.16c-2.82-.36-5.76-.61-6.61.61s-1.23,5.64-4.41,7.72c-3.18,2.08-4.65,6.48-2.94,6.85s8.57,1.1,10.9,0c2.32-1.1,6.61-1.22,5.99-3.06s-.61-8.2-1.34-9.42S24.47,181.16,24.47,181.16Z" fill="#939598"/>
@@ -168,363 +178,26 @@
       </svg>
     </div>
     <div id="fretboard"></div>
-  </body>
 
-  <script src="https://unpkg.com/tone"></script>
-  <script src="https://cdn.jsdelivr.net/gh/netizenorg/netnet-standard-library@1.0.1/build/nn.min.js"></script>
-  <script>
-    /* ----------- */
-    /* Start Music */
-    /* ----------- */
-    const pattern = {
-      root: 'A2', mode: 'minor-pentatonic',
-      interval: '8n', duration: '8n', bpm: 100,
-      drumsOn: false,
-    }
-    let scaleNotes = [];
-    
-    let n;
-    let step = 0;
-    
-    scaleNotes = mirrorScale(
-      [...nn.createScale("A2", "minor-pentatonic", false),
-       ...nn.createScale("A3", "minor-pentatonic", true)]);
-    scaleNotes.length = 20;
-    
-    let includedNotes = new Map([]);
-    updateSet(scaleNotes);
+    <script src="https://unpkg.com/tone@15.1.22/build/Tone.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/netizenorg/netnet-standard-library@1.0.1/build/nn.min.js"></script>
+    <script>
+      "use strict"; // turns accidental globals into errors you can see
 
-    /* Synth & Transport Setup */
-    const dist = new Tone.Distortion(0.8);
-    const reverb = new Tone.Reverb({ decay:1, wet:0.65 });
-    const filter = new Tone.Filter({frequency: 5200, rolloff: -12 })
-    const lead = new Tone.MonoSynth({
-      oscillator: { type: 'sawtooth' },
-      envelope: { attack: 0.005, decay: 0.2, sustain: 0.7, release: 0.3 },
-      filter: { Q: 2 },
-      filterEnvelope: {
-        attack: 0.001, decay: 0.3, sustain: 0.4,
-        baseFrequency: 300, octaves: 3.5, roloff: -100
-      }
-    }).chain(dist, filter, reverb, Tone.Destination);
+      /* ----- */
+      /* State */
+      /* ----- */
 
-    const loopA = new Tone.Loop((time) => {
-      let noteNumber = step % scaleNotes.length;
-      n = scaleNotes[noteNumber];
-      lead.triggerAttackRelease(n, pattern.duration, time);
-      highlightNotes(n);
+      const pattern = {};
 
-      const pickDown = step % 2 === 0;
-      Tone.getDraw().schedule(() => {
-        let sweepNote = -Math.abs(noteNumber - (scaleNotes.length / 2)) + (scaleNotes.length / 2);
-        let rootFret = findRootOnE();
-        let base = calculateFretXY(rootFret);
-        let offsets = calculateStepOffset(sweepNote, 0.1);
+      let scaleNotes = [];
+      const includedNotes = new Map();
+      let rootFret = 0;
+      let step = 0;
 
-        let finalPos = [base[0] + offsets[0], base[1] + offsets[1]];
-        moveFretHand(finalPos[0], finalPos[1]);
-        
-        alternatePick(pickDown);
-      }, time);
-      step += 1;
-    }, pattern.interval).start(0);
-    
-    const synthB = new Tone.PluckSynth().toDestination();
-    const drumLoop = new Tone.Loop((time) => {
-      synthB.triggerAttackRelease("C4", "4n", time);
-    }, "4n");
+      const BPM_MIN = 40;
+      const BPM_MAX = 300;
 
-    /* ---------------- */
-    /* Create Fretboard */
-    /* ---------------- */
-    let openStrings = ['E2', 'A2', 'D3', 'G3', 'B3', 'E4'];
-
-    let fretboard = [[],[],[],[],[],[]];
-    let fretboardElement = nn.get('#fretboard')
-
-    // HTML Grid
-    for (let i = 0; i <= 24; i++) {
-      let newElement = nn.create('p').content(i).addTo(fretboardElement);
-      newElement.css('grid-row', 1);
-      newElement.css('grid-column', 1+i);
-    }
-
-    // Fretboard Array
-    for (let i = 0; i < 6; i++) {
-      let openNote = nn.noteToMidi(openStrings[i]);
-
-      for (let j = 0; j <= 24; j++) {
-        let newNote = openNote + j;
-        let newElement = nn.create('p').content(newNote).addTo(fretboardElement);
-        newElement.css('grid-row', 7 - i);
-        newElement.css('grid-column',1+j);
-
-        let obj = { string: i, fret: j, midi: newNote, el: newElement };
-        fretboard[i].push(obj);
-      }
-    }
-    highlightScale();
-    
-    /* ----- */
-    /* Binds */
-    /* ----- */
-    nn.get('#play-button').on('click', async () => {
-      await Tone.start();
-      Tone.getTransport().start();
-    });
-    
-    nn.get('#root-select').on('change', updateSettings);
-    nn.get('#scale-select').on('change', updateSettings);
-
-    /* Timing */
-    nn.get('#interval-select').on('input', updateSettings);
-    nn.get('#duration-select').on('input', updateSettings);
-    nn.get('#bpm-input').on('input', updateSettings);
-
-    /* Drums */
-    nn.get('#drums-input').on('input', updateSettings);
-    
-    /* Colors */
-    nn.get('#root-input').on('input', updateColors);
-    nn.get('#in-scale-input').on('input', updateColors);
-    nn.get('#fretboard-input').on('input', updateColors);
-    
-    /* Pattern Generation */
-    nn.get('#generate-pattern').on('click', randomizeSettings);
-    nn.get('#copy-pattern').on('click', copyPattern);
-    nn.get('#load-pattern').on('click', loadPattern);
-    
-    /* ------------------------------- */
-    /* Functions for Updating Settings */
-    /* ------------------------------- */
-    function diffPattern(oldP, newP) {
-      const changed = new Set();
-      for (const key of Object.keys(newP)) {
-        if (oldP[key] !== newP[key]) changed.add(key);
-      }
-      return changed;
-    }
-    
-    function readSettings() {
-      let controls = {
-        root: nn.get('#root-select').value,
-        mode: nn.get('#scale-select').value,
-        interval: nn.get('#interval-select').value,
-        duration: nn.get('#duration-select').value,
-        bpm: nn.get('#bpm-input').value,
-        drumsOn: nn.get('#drums-input').checked,
-      }
-      
-      return controls
-    }
-    
-    function updateSettings() {
-      let settings = readSettings();
-      
-      
-      
-      
-      applyUpdates(settings);
-    }
-    
-    function applyUpdates(settings) {
-      let diff = diffPattern(pattern, settings);
-      Object.assign(pattern, settings);
-      
-      if (diff.has('bpm')) {
-        Tone.getTransport().bpm.rampTo(pattern.bpm, 1);
-      }
-      
-      if (diff.has('interval')) {
-        loopA.interval = pattern.interval;
-      }
-      
-      if (diff.has('drumsOn')) {      
-        if (pattern.drumsOn) {
-          drumLoop.start(0);
-        } else {
-          drumLoop.stop(0);
-        }
-      }
-      
-      if (diff.has('root') || diff.has('mode')) {
-        step = 0;
-
-        // Update Scale
-        let secondOctave = nn.midiToNote(nn.noteToMidi(pattern.root) + 12);
-        let newScale = mirrorScale(
-        [...nn.createScale(pattern.root, pattern.mode, false),
-         ...nn.createScale(secondOctave, pattern.mode, true)]);
-
-        scaleNotes = newScale;
-        updateSet(newScale);
-
-        highlightScale();
-      }
-    }
-
-    function updateColors() {
-      let rootColor = nn.get('#root-input').value;
-      let inScaleColor = nn.get('#in-scale-input').value;
-      let fretboardColor = nn.get('#fretboard-input').value;
-      
-      document.documentElement.style.setProperty('--root-color', rootColor);
-      document.documentElement.style.setProperty('--scale-color', inScaleColor);
-      document.documentElement.style.setProperty('--fretboard-color', fretboardColor);
-    }
-
-    /* -------------- */
-    /* Handle Visuals */
-    /* -------------- */
-    function highlightScale() {
-      for (let guitarString of fretboard) {
-        for (let fret of guitarString) {
-          let midi = fret.midi;
-          let elem = fret.el;
-
-          if (nn.noteToMidi(pattern.root) % 12 === midi % 12) {
-            elem.className = "scale-root";
-            elem.textContent = nn.stripOctave(pattern.root);
-          } else if (isInScale(midi, scaleNotes)) {
-            elem.className = "in-scale";
-            elem.textContent = nn.stripOctave(nn.midiToNote(midi));
-          } else {
-            elem.className = "not-in-scale";
-            elem.textContent = "_";
-          }
-        }
-      }
-    }
-    
-    function highlightNotes(note) {
-      for (let guitarString of fretboard) {
-        for (let fret of guitarString) {
-
-        }
-      }
-    }
-    
-    /* ------- */
-    /* Cartoon */
-    /* ------- */
-    function alternatePick(pos) {
-      let y = 108.32 + pos;
-      let newPoints = `14.47 78.98 11.17 89.28 23.96 ${y}`
-      nn.get('#StrumArm').set('points', newPoints);
-      nn.get('#StrumHand').set('cy', y);
-    }
-    
-    function findRootOnE() {
-      for (let i = 0; i < fretboard[0].length; i++) {
-        let fret = fretboard[0][i];
-
-        if (fret.midi === nn.noteToMidi(pattern.root)) {
-          return i;
-        }
-      }
-    }
-    
-    function calculateFretXY(fret) {
-      let x = 79.4 - (2.0944 * fret);
-      let y = 99.6 + (0.4462 * fret);
-      return [x, y];
-    }
-    
-    function calculateStepOffset(amt, dist) {
-      let x = 0.4042 * amt * dist;
-      let y = 1.904 * amt * dist;
-      return [x, y];
-    }
-    
-    function moveFretHand(x, y) {
-      nn.get('#FretHand').set('cx', x);
-      nn.get('#FretHand').set('cy', y);
-      nn.get('#FretArm').set('x2', x);
-      nn.get('#FretArm').set('y2', y);
-    }
-    
-    /* ------------------ */
-    /* Pattern Generation */
-    /* ------------------ */
-    function getBpm() {
-      // https://www.w3schools.com/js/js_date_methods.asp
-      let today = new Date(Date.now());
-
-      let d = today.getDay();
-      let h = today.getHours();
-      let m = today.getMinutes();
-      
-      // https://stackoverflow.com/questions/11409895/whats-the-most-elegant-way-to-cap-a-number-to-a-segment
-      let frac = h + (m / 60);
-      let baseBpm = 100 - Math.sin(0.19 * frac + (2.43)) * 60;
-      let bpmJitter = (Math.random() - 0.5) * 15;
-      baseBpm = Math.min(Math.max(baseBpm + bpmJitter, 60), 160);
-
-      if (frac > 16.7 && frac < 23.5) {
-        baseBpm += 130 - ((frac-19) ** 2) * 6;
-      }
-      
-      return Math.ceil(baseBpm);
-    }
-    
-    function randomizeSettings() {
-      let roots = ['A2', 'A#2', 'B2', 'C3', 'C#3', 'D3', 'D#3', 'E3', 'F2', 'F#2', 'G2', 'G#2'];
-
-      let modes = ['major', 'minor', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'aeolian', 'locrian', 'blues', 'major-pentatonic', 'minor-pentatonic'];
-
-      let rootSeed = Math.floor(Math.random() * 12);
-      let modeSeed = Math.floor(Math.random() * 12);
-
-      let newMode = modes[modeSeed];
-      let newRoot = roots[rootSeed];
-      let newBpm = getBpm();
-
-      nn.get('#root-select').selectedIndex = rootSeed;
-      nn.get('#scale-select').selectedIndex = newMode;
-      nn.get('#bpm-input').value = newBpm;
-
-      let settings = {
-        root: newRoot,
-        mode: newMode,
-        bpm: newBpm,
-      }
-      applyUpdates(settings);
-    }
-
-    async function copyPattern() {
-      let patternObj = {
-        root: pattern.root,
-        mode: pattern.mode,
-        interval: pattern.interval,
-        duration: pattern.duration,
-        bpm: pattern.bpm,
-      };
-      
-      let clipboardTxt = JSON.stringify(patternObj);
-      try {
-        await navigator.clipboard.writeText(clipboardTxt);
-      } catch (error) {
-        console.error(error.message);
-      }
-    }
-    
-    function loadPattern() {
-      let patternText = nn.get('#pattern-input').value;
-
-      try {
-        let parsedData = JSON.parse(patternText);
-        
-        if (validatePattern(parsedData) === 0) {
-          applyUpdates(parsedData);
-        } else {
-          console.log(parsedData);
-        }
-      } catch (error) {
-        console.error("Error:", error.message);
-      }
-    }
-    
-    function validatePattern(jsonPattern) {
       const selectFor = {
         root: '#root-select',
         mode: '#scale-select',
@@ -532,47 +205,385 @@
         duration: '#duration-select',
       };
 
-      for (const [key, selector] of Object.entries(selectFor)) {
-        const allowed = [...nn.get(selector).options].map(o => o.value);
-        
-        if (Object.hasOwn(jsonPattern, key) && !(allowed.includes(jsonPattern[key]))) {
-          return "Error: Invalid value for " + key;
+      const strumArm = nn.get('#StrumArm');
+      const strumHand = nn.get('#StrumHand');
+      const fretHand = nn.get('#FretHand');
+      const fretArm = nn.get('#FretArm');
+      const messageEl = nn.get('#pattern-message');
+
+      /* ----------------------- */
+      /* Synth & Transport Setup */
+      /* ----------------------- */
+      const dist = new Tone.Distortion(0.8);
+      const filter = new Tone.Filter({ frequency: 5200, rolloff: -12 });
+      const reverb = new Tone.Reverb({ decay: 1, wet: 0.65 });
+      const lead = new Tone.MonoSynth({
+        oscillator: { type: 'sawtooth' },
+        envelope: { attack: 0.005, decay: 0.2, sustain: 0.7, release: 0.3 },
+        filter: { Q: 2 },
+        filterEnvelope: {
+          attack: 0.001, decay: 0.3, sustain: 0.4,
+          baseFrequency: 300, octaves: 3.5
+        }
+      }).chain(dist, filter, reverb, Tone.Destination);
+
+      const loopA = new Tone.Loop((time) => {
+        const noteNumber = step % scaleNotes.length;
+        const note = scaleNotes[noteNumber];
+        lead.triggerAttackRelease(note, pattern.duration, time);
+
+        const pickOffset = step % 2 === 0 ? 1 : 0;
+        const half = scaleNotes.length / 2;
+        const sweepNote = half - Math.abs(noteNumber - half);
+        const base = calculateFretXY(rootFret);
+        const offsets = calculateStepOffset(sweepNote, 0.1);
+        const handX = base[0] + offsets[0];
+        const handY = base[1] + offsets[1];
+
+        Tone.getDraw().schedule(() => {
+          moveFretHand(handX, handY);
+          alternatePick(pickOffset);
+        }, time);
+
+        step += 1;
+      }, '8n').start(0);
+
+      const synthB = new Tone.PluckSynth().toDestination();
+      const drumLoop = new Tone.Loop((time) => {
+        synthB.triggerAttackRelease("C4", "4n", time);
+      }, "4n");
+
+      /* ---------------- */
+      /* Create Fretboard */
+      /* ---------------- */
+      const openStrings = ['E2', 'A2', 'D3', 'G3', 'B3', 'E4'];
+      const fretboard = [[], [], [], [], [], []];
+      const fretboardElement = nn.get('#fretboard');
+
+      // Fret number row
+      for (let i = 0; i <= 24; i++) {
+        const label = nn.create('p').content(i).addTo(fretboardElement);
+        label.css('grid-row', 1);
+        label.css('grid-column', 1 + i);
+      }
+
+      // One object per fret position
+      for (let i = 0; i < 6; i++) {
+        const openNote = nn.noteToMidi(openStrings[i]);
+
+        for (let j = 0; j <= 24; j++) {
+          const midi = openNote + j;
+          const el = nn.create('p').content(midi).addTo(fretboardElement);
+          el.css('grid-row', 7 - i);
+          el.css('grid-column', 1 + j);
+          fretboard[i].push({ string: i, fret: j, midi: midi, el: el });
         }
       }
 
-      if (Object.hasOwn(jsonPattern, 'bpm') && !(Number.isFinite(jsonPattern['bpm']))) {
-        return "Error: Invalid bpm!";
+      /* ----- */
+      /* Binds */
+      /* ----- */
+      nn.get('#play-button').on('click', async () => {
+        await Tone.start();
+        Tone.getTransport().start();
+      });
+
+      nn.get('#root-select').on('change', updateSettings);
+      nn.get('#scale-select').on('change', updateSettings);
+      nn.get('#interval-select').on('change', updateSettings);
+      nn.get('#duration-select').on('change', updateSettings);
+
+      nn.get('#bpm-input').on('change', updateSettings);
+      nn.get('#drums-input').on('change', updateSettings);
+
+      nn.get('#root-input').on('input', updateColors);
+      nn.get('#in-scale-input').on('input', updateColors);
+      nn.get('#fretboard-input').on('input', updateColors);
+
+      nn.get('#generate-pattern').on('click', randomizeSettings);
+      nn.get('#copy-pattern').on('click', copyPattern);
+      nn.get('#load-pattern').on('click', loadPattern);
+
+      /* ------------------------------- */
+      /* Functions for Updating Settings */
+      /* ------------------------------- */
+      function diffPattern(oldP, newP) {
+        const changed = new Set();
+        for (const key of Object.keys(newP)) {
+          if (oldP[key] !== newP[key]) changed.add(key);
+        }
+        return changed;
       }
 
-      if (Object.hasOwn(jsonPattern, 'drumsOn') && typeof jsonPattern['drumsOn'] !== "boolean") {
-        return "Error: Invalid drum status";
+      function readSettings() {
+        return {
+          root: nn.get('#root-select').value,
+          mode: nn.get('#scale-select').value,
+          interval: nn.get('#interval-select').value,
+          duration: nn.get('#duration-select').value,
+          bpm: readBpm(),
+          drumsOn: nn.get('#drums-input').checked,
+        };
       }
-      
-      return 0
-    }
-    
-    /* ------------------------- */
-    /* Music Theory & Utilities */
-    /* ------------------------- */
-    function updateSet(newScale) {
-      includedNotes.clear();
 
-      for (const note of newScale) {
-        let pitchClass = nn.noteToMidi(note) % 12;
-        includedNotes.set(pitchClass, note);
+      function readBpm() {
+        const typed = nn.get('#bpm-input').valueAsNumber; // NaN when the box is empty
+        if (!Number.isFinite(typed)) return pattern.bpm ?? 120;
+        return Math.min(Math.max(Math.round(typed), BPM_MIN), BPM_MAX);
       }
-    }
-    
-    function isInScale(target, targetScale) {  
-      return includedNotes.has(target % 12);
-    }
 
-    function mirrorScale(scaleHalf) {
-      let result = [...scaleHalf];
-      for (let i = scaleHalf.length - 2; i > 0; i--) {
-        result.push(scaleHalf[i])
+      function writeControls(settings) {
+        for (const [key, selector] of Object.entries(selectFor)) {
+          nn.get(selector).value = settings[key];
+        }
+        nn.get('#bpm-input').value = settings.bpm;
+        nn.get('#drums-input').checked = settings.drumsOn;
       }
-      return result
-    }
-  </script>
+
+      function updateSettings() {
+        applyUpdates(readSettings());
+        writeControls(pattern);
+      }
+
+      function applyUpdates(settings) {
+        const diff = diffPattern(pattern, settings);
+        Object.assign(pattern, settings);
+
+        if (diff.has('bpm')) {
+          Tone.getTransport().bpm.rampTo(pattern.bpm, 1);
+        }
+
+        if (diff.has('interval')) {
+          loopA.interval = pattern.interval;
+        }
+
+        if (diff.has('drumsOn')) {
+          if (pattern.drumsOn) {
+            drumLoop.start(0);
+          } else {
+            drumLoop.stop(0);
+          }
+        }
+
+        if (diff.has('root') || diff.has('mode')) {
+          step = 0;
+          scaleNotes = buildScale(pattern.root, pattern.mode);
+          updateSet(scaleNotes);
+          rootFret = findRootOnE();
+          highlightScale();
+        }
+      }
+
+      function buildScale(root, mode) {
+        const steps = mode === 'random' ? nn.randomMode() : mode;
+        const upperRoot = nn.midiToNote(nn.noteToMidi(root) + 12);
+        return mirrorScale([
+          ...nn.createScale(root, steps, false),
+          ...nn.createScale(upperRoot, steps, true),
+        ]);
+      }
+
+      function updateColors() {
+        const rootColor = nn.get('#root-input').value;
+        const inScaleColor = nn.get('#in-scale-input').value;
+        const fretboardColor = nn.get('#fretboard-input').value;
+
+        document.documentElement.style.setProperty('--root-color', rootColor);
+        document.documentElement.style.setProperty('--scale-color', inScaleColor);
+        document.documentElement.style.setProperty('--fretboard-color', fretboardColor);
+      }
+
+      /* -------------- */
+      /* Handle Visuals */
+      /* -------------- */
+      function highlightScale() {
+        const rootClass = nn.noteToMidi(pattern.root) % 12;
+
+        for (const guitarString of fretboard) {
+          for (const fret of guitarString) {
+            const pitchClass = fret.midi % 12;
+            const elem = fret.el;
+
+            if (pitchClass === rootClass) {
+              elem.className = "scale-root";
+              elem.textContent = nn.stripOctave(pattern.root);
+            } else if (isInScale(fret.midi)) {
+              elem.className = "in-scale";
+              elem.textContent = nn.stripOctave(includedNotes.get(pitchClass)); // name from the Map
+            } else {
+              elem.className = "not-in-scale";
+              elem.textContent = "_";
+            }
+          }
+        }
+      }
+
+      /* ------- */
+      /* Cartoon */
+      /* ------- */
+      function alternatePick(offset) {
+        const y = 108.32 + offset;
+        strumArm.set('points', `14.47 78.98 11.17 89.28 23.96 ${y}`);
+        strumHand.set('cy', y);
+      }
+
+      function findRootOnE() {
+        const rootMidi = nn.noteToMidi(pattern.root);
+        const match = fretboard[0].find((fret) => fret.midi === rootMidi);
+        return match ? match.fret : 0;
+      }
+
+      function calculateFretXY(fret) {
+        const x = 79.4 - (2.0944 * fret);
+        const y = 99.6 + (0.4462 * fret);
+        return [x, y];
+      }
+
+      function calculateStepOffset(amt, distance) {
+        const x = 0.4042 * amt * distance;
+        const y = 1.904 * amt * distance;
+        return [x, y];
+      }
+
+      function moveFretHand(x, y) {
+        fretHand.set('cx', x);
+        fretHand.set('cy', y);
+        fretArm.set('x2', x);
+        fretArm.set('y2', y);
+      }
+
+      /* ------------------ */
+      /* Pattern Generation */
+      /* ------------------ */
+      function getBpm() {
+        const today = new Date();
+        const frac = today.getHours() + (today.getMinutes() / 60);
+
+        let baseBpm = 100 - Math.sin(0.19 * frac + 2.43) * 60;
+        const bpmJitter = (Math.random() - 0.5) * 15;
+        baseBpm = Math.min(Math.max(baseBpm + bpmJitter, 60), 160);
+
+        if (frac > 16.7 && frac < 23.5) {
+          baseBpm += 130 - ((frac - 19) ** 2) * 6;
+        }
+
+        return Math.min(Math.max(Math.ceil(baseBpm), BPM_MIN), BPM_MAX);
+      }
+
+      function optionValues(selector) {
+        return [...nn.get(selector).options].map((o) => o.value);
+      }
+
+      function randomizeSettings() {
+        const roots = optionValues('#root-select');
+        const modes = optionValues('#scale-select').filter((m) => m !== 'random');
+
+        applyUpdates({
+          root: nn.random(roots),
+          mode: nn.random(modes),
+          bpm: getBpm(),
+        });
+        writeControls(pattern);
+      }
+
+      async function copyPattern() {
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(pattern));
+          showMessage("Pattern copied.");
+        } catch (error) {
+          showMessage("Couldn't copy. Is the page on HTTPS?");
+          console.error(error);
+        }
+      }
+
+      function loadPattern() {
+        let data;
+        try {
+          data = JSON.parse(nn.get('#pattern-input').value);
+        } catch {
+          showMessage("That isn't valid pattern text.");
+          return;
+        }
+
+        const result = validatePattern(data);
+        if (result.errors.length > 0) {
+          showMessage(result.errors.join(' '));
+          return;
+        }
+
+        applyUpdates(result.settings);
+        writeControls(pattern);
+        showMessage("Pattern loaded.");
+      }
+
+      function validatePattern(data) {
+        const errors = [];
+        const settings = {};
+
+        if (typeof data !== 'object' || data === null || Array.isArray(data)) {
+          return { errors: ["Pattern text must describe an object."], settings };
+        }
+
+        for (const [key, selector] of Object.entries(selectFor)) {
+          if (!Object.hasOwn(data, key)) continue; // missing = leave that setting alone
+          if (optionValues(selector).includes(data[key])) {
+            settings[key] = data[key];
+          } else {
+            errors.push(`"${data[key]}" isn't a valid ${key}.`);
+          }
+        }
+
+        if (Object.hasOwn(data, 'bpm')) {
+          const bpm = data.bpm;
+          if (Number.isFinite(bpm) && bpm >= BPM_MIN && bpm <= BPM_MAX) {
+            settings.bpm = Math.round(bpm);
+          } else {
+            errors.push(`BPM must be a number from ${BPM_MIN} to ${BPM_MAX}.`);
+          }
+        }
+
+        if (Object.hasOwn(data, 'drumsOn')) {
+          if (typeof data.drumsOn === 'boolean') {
+            settings.drumsOn = data.drumsOn;
+          } else {
+            errors.push("drumsOn must be true or false.");
+          }
+        }
+
+        return { errors, settings };
+      }
+
+      function showMessage(text) {
+        messageEl.content(text);
+      }
+
+      /* ------------------------- */
+      /* Music Theory & Utilities */
+      /* ------------------------- */
+      function updateSet(newScale) {
+        includedNotes.clear();
+        for (const note of newScale) {
+          includedNotes.set(nn.noteToMidi(note) % 12, note);
+        }
+      }
+
+      function isInScale(midi) {
+        return includedNotes.has(midi % 12);
+      }
+
+      function mirrorScale(scaleHalf) {
+        const result = [...scaleHalf];
+        for (let i = scaleHalf.length - 2; i > 0; i--) {
+          result.push(scaleHalf[i]);
+        }
+        return result;
+      }
+
+      /* ------- */
+      /* Startup */
+      /* ------- */
+      updateColors();
+      applyUpdates(readSettings());
+    </script>
+  </body>
 </html>
