@@ -64,20 +64,6 @@ p {
   grid-template-rows: 7;
 }
 
-#cartoon {
-  width: 200px;
-  height: 200px;
-  position: absolute;
-  left: calc(max(61.5vw, 300px + 38.5vw) - 100px);
-  top: 0px;
-}
-
-#pattern-message {
-  display: inline;
-  width: 100%;
-  height: 200px;
-}
-
 .scale-root {
   background-color: var(--root-color);
   border-radius: 15%;
@@ -104,10 +90,17 @@ p {
   stroke-width: 20px;
 }
 
-[id^="fret-string"] {
-  display: flex;
-  justify-content: space-evenly;
-  width: 100%;
-  margin: 0px;
-  padding: 0px;
+#cartoon {
+  width: 200px;
+  height: 200px;
+  position: absolute;
+  left: calc(max(61.5vw, 300px + 38.5vw) - 100px);
+  top: 0px;
 }
+
+#pattern-message {
+  display: inline;
+  width: 100%;
+  height: 200px;
+}
+
