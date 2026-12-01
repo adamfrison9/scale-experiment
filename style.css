@@ -42,28 +42,6 @@ p {
   min-width: 330px;
 }
 
-#logo {
-  padding: 0px 0px 0px 0px;
-  font-size: 2vw;
-  width: 100%;
-}
-
-#fretboard {
-  position: absolute;
-  left: 0vw;
-  width: 100vw;
-  height: 48vh;
-  bottom: calc(0vh);
-  padding: 0vh;
-  margin: auto;
-  overflow: scroll;
-  background-color: var(--fretboard-color);
-
-  display: grid;
-  grid-template-columns: 25;
-  grid-template-rows: 7;
-}
-
 .scale-root {
   background-color: var(--root-color);
   border-radius: 15%;
@@ -104,3 +82,24 @@ p {
   height: 200px;
 }
 
+#logo {
+  padding: 0px 0px 0px 0px;
+  font-size: 2vw;
+  width: 100%;
+}
+
+#fretboard {
+  position: absolute;
+  left: 0vw;
+  width: 100vw;
+  height: 48vh;
+  bottom: calc(0vh);
+  padding: 0vh;
+  margin: auto;
+  overflow: scroll;
+  background-color: var(--fretboard-color);
+
+  display: grid;
+  grid-template-columns: 25;
+  grid-template-rows: 7;
+}
