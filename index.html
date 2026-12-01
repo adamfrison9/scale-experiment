@@ -200,13 +200,13 @@
     let noneColor = "#000000";
     
     let n;
-    let step = 0
+    let step = 0;
 
     /* Scale Info */
-    let root = "A3"
+    let root = "A2";
     let scale = mirrorScale(
-      [...nn.createScale("A3", "minor-pentatonic", false),
-       ...nn.createScale("A4", "minor-pentatonic", true)]);
+      [...nn.createScale("A2", "minor-pentatonic", false),
+       ...nn.createScale("A3", "minor-pentatonic", true)]);
     
     let includedNotes = new Map([]);
     updateSet(scale);
